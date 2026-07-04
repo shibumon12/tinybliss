@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: tinybliss
+    runtime: python
+    buildCommand: pip install -r requirements.txt && flask db upgrade && python seed.py
+    startCommand: gunicorn "app:create_app()" --bind 0.0.0.0:$PORT
+    envVars:
+      - key: FLASK_APP
+        value: run.py
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tinybliss-db
+          property: connectionString
+
+databases:
+  - name: tinybliss-db
+    databaseName: tinybliss_db
+    user: tinybliss_user
+    plan: free
