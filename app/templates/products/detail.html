@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — TinyBliss{% endblock %}
+{% block content %}
+<div class="container section">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start">
+    <div>
+      <img src="{{ product.primary_image }}" alt="{{ product.name }}" style="width:100%"/>
+    </div>
+    <div>
+      <p style="font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:var(--bliss);margin-bottom:.5rem">
+        {{ product.category.name }}
+      </p>
+      <h1 style="font-family:var(--serif);font-size:2rem;font-weight:300;margin-bottom:1rem">{{ product.name }}</h1>
+      <p style="font-size:1.8rem;margin-bottom:.5rem">₹{{ "{:,.0f}".format(product.price) }}</p>
+      {% if product.compare_price %}
+      <p style="color:var(--gray);text-decoration:line-through;margin-bottom:1rem">₹{{ "{:,.0f}".format(product.compare_price) }}</p>
+      {% endif %}
+      <p style="color:var(--gray);margin-bottom:1.5rem;line-height:1.8">{{ product.description }}</p>
+      {% if product.in_stock %}
+      <form method="POST" action="{{ url_for('cart.add', product_id=product.id) }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="btn btn-bliss">Add to Bag</button>
+      </form>
+      {% else %}
+      <p style="color:#c0392b;font-size:.9rem">Out of stock</p>
+      {% endif %}
+      <div style="margin-top:2rem;border-top:1px solid var(--border);padding-top:1.5rem">
+        {% if product.metal %}<p style="font-size:.85rem;color:var(--gray);margin-bottom:.5rem">Metal: {{ product.metal }}</p>{% endif %}
+        {% if product.gemstone %}<p style="font-size:.85rem;color:var(--gray);margin-bottom:.5rem">Gemstone: {{ product.gemstone }}</p>{% endif %}
+        {% if product.hallmark %}<p style="font-size:.85rem;color:var(--gray);margin-bottom:.5rem">Hallmark: {{ product.hallmark }}</p>{% endif %}
+        {% if product.sku %}<p style="font-size:.85rem;color:var(--gray)">SKU: {{ product.sku }}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% if related %}
+  <div style="margin-top:5rem">
+    <h2 class="section-title">You may also <span>like</span></h2>
+    <div class="product-grid">
+      {% for p in related %}
+      <a class="product-card" href="{{ url_for('products.detail', slug=p.slug) }}">
+        <div class="product-card__img"><img src="{{ p.primary_image }}" alt="{{ p.name }}"/></div>
+        <div class="product-card__info">
+          <div class="product-card__name">{{ p.name }}</div>
+          <div class="product-card__price">₹{{ "{:,.0f}".format(p.price) }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

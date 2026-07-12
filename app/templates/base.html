@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{% block title %}TinyBliss Jewels{% endblock %}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  /* Rose Petal Palette */
+  --rose:       #c05070;
+  --rose-dark:  #8a3050;
+  --rose-deep:  #5a1830;
+  --rose-mid:   #d4708a;
+  --rose-lt:    #ffd6e0;
+  --rose-pale:  #fff0f4;
+  --cream:      #fffaf8;
+  --cream-warm: #faeee8;
+  --blush:      #f5dde6;
+
+  --black:  #2d1520;
+  --gray:   #7a4050;
+  --gray-lt:#b07080;
+  --white:  #fffaf8;
+  --border: #f5dde6;
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans:  'Jost', system-ui, sans-serif;
+
+  --grad:    linear-gradient(135deg, #c05070 0%, #e08090 50%, #c87060 100%);
+  --grad-lt: linear-gradient(135deg, #fff0f4 0%, #ffe8ee 50%, #fff5f0 100%);
+  --grad-ann:linear-gradient(135deg, #8a3050 0%, #c05070 40%, #d4708a 100%);
+}
+
+body { background: var(--cream); color: var(--black); font-family: var(--sans); font-weight: 400; line-height: 1.65; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ── Announcement bar ── */
+.ann-bar {
+  background: var(--grad-ann);
+  color: #fff;
+  text-align: center;
+  padding: .55rem 1rem;
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+.ann-bar span { margin: 0 1.2rem; }
+
+/* ── Nav ── */
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.1rem 2.5rem;
+  background: rgba(255,250,248,.97);
+  border-bottom: 1px solid var(--blush);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 16px rgba(192,80,112,.08);
+}
+.nav__logo {
+  font-family: var(--serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--rose-dark);
+  letter-spacing: .02em;
+}
+.nav__logo span { color: var(--rose-mid); font-style: italic; }
+.nav__links {
+  display: flex; gap: 2rem;
+  font-size: .82rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  list-style: none;
+}
+.nav__links a { color: var(--gray); transition: color .2s; }
+.nav__links a:hover { color: var(--rose); }
+.nav__actions { display: flex; gap: 1.2rem; align-items: center; font-size: .84rem; font-weight: 500; }
+.nav__actions a { color: var(--gray); transition: color .2s; }
+.nav__actions a:hover { color: var(--rose); }
+.cart-btn {
+  background: var(--grad);
+  color: #fff !important;
+  padding: .45rem 1.3rem;
+  border-radius: 50px;
+  font-weight: 600; font-size: .82rem;
+  display: inline-flex; align-items: center; gap: .4rem;
+  box-shadow: 0 3px 12px rgba(192,80,112,.3);
+  transition: all .2s;
+}
+.cart-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 18px rgba(192,80,112,.4); }
+.cart-badge {
+  background: #fff; color: var(--rose-dark);
+  font-size: .65rem; border-radius: 50%;
+  width: 18px; height: 18px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+
+/* ── Flash messages ── */
+.flash-wrap { padding: .5rem 2.5rem 0; }
+.flash { padding: .75rem 1.2rem; border-radius: 10px; margin-bottom: .5rem; font-size: .88rem; font-weight: 500; }
+.flash.success { background: #d1fae5; color: #065f46; border-left: 4px solid #10b981; }
+.flash.danger  { background: #ffe4e6; color: #9f1239; border-left: 4px solid #fb7185; }
+.flash.info    { background: var(--rose-pale); color: var(--rose-deep); border-left: 4px solid var(--rose); }
+.flash.warning { background: #fef3c7; color: #92400e; border-left: 4px solid #f59e0b; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block;
+  padding: .8rem 2.2rem;
+  font-family: var(--sans);
+  font-size: .82rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase;
+  cursor: pointer; border: none;
+  border-radius: 50px; transition: all .25s;
+}
+.btn-primary {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(192,80,112,.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(192,80,112,.45); }
+.btn-outline {
+  background: transparent;
+  color: var(--rose-dark);
+  border: 1.5px solid var(--rose);
+}
+.btn-outline:hover { background: var(--rose-pale); }
+.btn-bliss {
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(192,80,112,.3);
+}
+.btn-bliss:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(192,80,112,.4); }
+
+/* ── Forms ── */
+.form-group { margin-bottom: 1.2rem; }
+.form-label { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .45rem; color: var(--gray); }
+.form-control {
+  width: 100%; padding: .8rem 1rem;
+  border: 1.5px solid var(--blush);
+  background: #fff; font-family: var(--sans); font-size: .95rem;
+  border-radius: 10px; outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-control:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(192,80,112,.1); }
+
+/* ── Product cards ── */
+.product-card {
+  position: relative; display: block;
+  border-radius: 18px; overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--blush);
+  transition: transform .3s, box-shadow .3s;
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 18px 44px rgba(192,80,112,.15); }
+.product-card__img { aspect-ratio: 3/4; overflow: hidden; background: var(--grad-lt); }
+.product-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.product-card:hover .product-card__img img { transform: scale(1.06); }
+.product-card__info { padding: 1rem 1.1rem; background: #fff; }
+.product-card__name { font-family: var(--serif); font-size: 1rem; font-weight: 600; margin-bottom: .3rem; color: var(--black); }
+.product-card__price { font-size: .9rem; font-weight: 600; color: var(--rose-dark); }
+.product-card__price .compare { text-decoration: line-through; margin-left: .5rem; font-size: .82rem; color: var(--gray-lt); font-weight: 400; }
+.product-card__badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--grad); color: #fff;
+  font-size: .7rem; font-weight: 700;
+  padding: .2rem .7rem; border-radius: 50px;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* ── Grid / layout ── */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+.section-title {
+  font-family: var(--serif);
+  font-size: 2.3rem; font-weight: 700;
+  text-align: center; margin-bottom: .5rem;
+  color: var(--black);
+}
+.section-title span { color: var(--rose); font-style: italic; }
+.section-subtitle { text-align: center; color: var(--gray); margin-bottom: 2.5rem; font-size: .95rem; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 5rem 0; }
+
+/* ── Footer ── */
+.footer {
+  background: linear-gradient(160deg, var(--rose-deep) 0%, #7a2040 50%, var(--rose-deep) 100%);
+  color: #f5dde6;
+  padding: 4rem 2.5rem 0;
+}
+.footer__top {
+  display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,214,224,.2);
+}
+.footer__logo {
+  font-family: var(--serif);
+  font-size: 1.9rem; font-weight: 700;
+  color: #fff; margin-bottom: .6rem;
+}
+.footer__logo span { color: var(--rose-lt); font-style: italic; }
+.footer__tagline { font-size: .88rem; color: #e0b0c0; line-height: 1.7; margin-bottom: 1.5rem; }
+.footer__founders {
+  background: rgba(255,214,224,.12);
+  border: 1px solid rgba(255,214,224,.3);
+  border-radius: 14px; padding: 1.1rem 1.3rem; margin-top: 1rem;
+}
+.footer__founders-label {
+  font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--rose-lt); margin-bottom: .5rem; font-weight: 600;
+}
+.footer__founders-names {
+  font-family: var(--serif);
+  font-size: 1.15rem; font-style: italic;
+  color: #fff; line-height: 1.8;
+}
+.footer__founders-heart { color: var(--rose-lt); font-size: .85rem; margin-top: .4rem; }
+.footer__col-title {
+  font-size: .76rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .14em; color: var(--rose-lt); margin-bottom: 1rem;
+}
+.footer__links { list-style: none; }
+.footer__links li { margin-bottom: .6rem; }
+.footer__links a { font-size: .88rem; color: #e0b0c0; transition: color .2s; }
+.footer__links a:hover { color: var(--rose-lt); }
+.footer__bottom {
+  padding: 1.5rem 0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: .78rem; color: #c08090;
+}
+.footer__bottom-love { color: var(--rose-lt); font-weight: 600; }
+</style>
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div class="ann-bar">
+  <span>✋ Purely handmade</span>
+  <span>🎨 Customized designs</span>
+  <span>🎀 Dream it, we craft it</span>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <a class="nav__logo" href="{{ url_for('main.index') }}">Tiny<span>Bliss</span></a>
+  <ul class="nav__links">
+    <li><a href="{{ url_for('products.listing') }}">Collections</a></li>
+    <li><a href="{{ url_for('products.listing') }}?category=rings">Rings</a></li>
+    <li><a href="{{ url_for('products.listing') }}?category=necklaces">Necklaces</a></li>
+    <li><a href="{{ url_for('products.listing') }}?category=earrings">Earrings</a></li>
+    <li><a href="{{ url_for('main.about') }}">Our Story</a></li>
+  </ul>
+  <div class="nav__actions">
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('auth.profile') }}">Hi, {{ current_user.name.split()[0] }} 🌸</a>
+      {% if current_user.is_admin %}
+        <a href="{{ url_for('admin.dashboard') }}" style="color:var(--rose);font-weight:600">Admin</a>
+      {% endif %}
+      <a class="cart-btn" href="{{ url_for('cart.view') }}">🛍️ Bag <span class="cart-badge" id="cart-count">0</span></a>
+      <a href="{{ url_for('auth.logout') }}" style="font-size:.8rem">Sign out</a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">Sign in</a>
+      <a href="{{ url_for('auth.register') }}" class="btn btn-bliss" style="padding:.5rem 1.2rem;font-size:.8rem">Join Us 🌸</a>
+      <a class="cart-btn" href="{{ url_for('cart.view') }}">🛍️ Bag</a>
+    {% endif %}
+  </div>
+</nav>
+
+<!-- Flash messages -->
+<div class="flash-wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+</div>
+
+{% block content %}{% endblock %}
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer__top">
+    <div>
+      <div class="footer__logo">Tiny<span>Bliss</span></div>
+      <p class="footer__tagline">
+        Handcrafted jewellery for the modern Indian woman.
+        Every TinyBliss piece is made with love, ethically sourced stones,
+        and designed to make you feel beautiful every single day.
+      </p>
+      <div class="footer__founders">
+        <div class="footer__founders-label">🌸 Founded with love by</div>
+        <div class="footer__founders-names">
+          Monisha Shibu<br/>&amp; Anushiya Martin
+        </div>
+        <div class="footer__founders-heart">♥ Made in India, worn worldwide</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer__col-title">Collections</div>
+      <ul class="footer__links">
+        <li><a href="{{ url_for('products.listing') }}?category=rings">💍 Rings</a></li>
+        <li><a href="{{ url_for('products.listing') }}?category=necklaces">📿 Necklaces</a></li>
+        <li><a href="{{ url_for('products.listing') }}?category=earrings">✨ Earrings</a></li>
+        <li><a href="{{ url_for('products.listing') }}?category=bracelets">💫 Bracelets</a></li>
+        <li><a href="{{ url_for('products.listing') }}?category=anklets">🌸 Anklets</a></li>
+        <li><a href="{{ url_for('products.listing') }}?category=pendants">💎 Pendants</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__col-title">Help</div>
+      <ul class="footer__links">
+        <li><a href="#">🚚 Shipping &amp; Delivery</a></li>
+        <li><a href="#">🔄 Returns &amp; Exchange</a></li>
+        <li><a href="#">💎 Jewellery Care Guide</a></li>
+        <li><a href="{{ url_for('main.contact') }}">📩 Contact Us</a></li>
+        <li><a href="#">🔒 Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2025 TinyBliss Jewels. All rights reserved.</span>
+    <span class="footer__bottom-love">Made with ♥ by Monisha Shibu &amp; Anushiya Martin</span>
+  </div>
+</footer>
+
+<script>
+{% if current_user.is_authenticated %}
+fetch('/cart/count').then(r=>r.json()).then(d=>{
+  const el=document.getElementById('cart-count');if(el)el.textContent=d.count;
+});
+{% endif %}
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

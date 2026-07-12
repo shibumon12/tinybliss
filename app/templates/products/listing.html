@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Collections — TinyBliss{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1 class="section-title">Our <span>Collections</span></h1>
+  <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap">
+    {% for cat in categories %}
+    <a href="{{ url_for('products.listing', category=cat.slug) }}"
+       style="padding:.4rem 1rem;border:1px solid var(--border);font-size:.82rem;
+              {% if active_category and active_category.id == cat.id %}background:var(--bliss);color:#fff;{% endif %}">
+      {{ cat.name }}
+    </a>
+    {% endfor %}
+    <a href="{{ url_for('products.listing') }}"
+       style="padding:.4rem 1rem;border:1px solid var(--border);font-size:.82rem;">All</a>
+  </div>
+  {% if products %}
+  <div class="product-grid">
+    {% for product in products %}
+    <a class="product-card" href="{{ url_for('products.detail', slug=product.slug) }}">
+      <div class="product-card__img"><img src="{{ product.primary_image }}" alt="{{ product.name }}"/></div>
+      <div class="product-card__info">
+        <div class="product-card__name">{{ product.name }}</div>
+        <div class="product-card__price">₹{{ "{:,.0f}".format(product.price) }}
+          {% if product.compare_price %}<span class="compare">₹{{ "{:,.0f}".format(product.compare_price) }}</span>{% endif %}
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="text-align:center;color:var(--gray)">No products found.</p>
+  {% endif %}
+</div>
+{% endblock %}

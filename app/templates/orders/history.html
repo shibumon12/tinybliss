@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My Orders — TinyBliss{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1 class="section-title">My <span>Orders</span></h1>
+  {% if orders %}
+  {% for order in orders %}
+  <div style="border:1px solid var(--border);padding:1.2rem;border-radius:4px;margin-bottom:1rem">
+    <p><strong>{{ order.order_number }}</strong>
+       <span style="background:#f3d6ee;color:#7a2f70;font-size:.78rem;padding:2px 8px;border-radius:4px;margin-left:.5rem">
+         {{ order.status }}
+       </span>
+    </p>
+    <p style="color:var(--gray);font-size:.9rem;margin-top:.3rem">{{ order.created_at.strftime('%d %b %Y') }}</p>
+    <p style="margin-top:.3rem">Total: ₹{{ "{:,.0f}".format(order.total) }}</p>
+  </div>
+  {% endfor %}
+  {% else %}
+  <p style="text-align:center;color:var(--gray);padding:3rem 0">
+    No orders yet. <a href="{{ url_for('products.listing') }}" style="color:var(--bliss)">Start shopping</a>.
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

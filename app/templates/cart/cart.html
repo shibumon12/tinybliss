@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Your Bag — TinyBliss{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1 class="section-title">Your <span>Bag</span></h1>
+  {% if items %}
+  {% for item in items %}
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--border)">
+    <div style="display:flex;gap:1.2rem;align-items:center">
+      <img src="{{ item.product.primary_image }}" style="width:70px;height:90px;object-fit:cover"/>
+      <div>
+        <p style="font-family:var(--serif);font-size:1.1rem">{{ item.product.name }}</p>
+        <p style="color:var(--gray);font-size:.9rem;margin-top:.3rem">Qty: {{ item.quantity }}</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1.5rem">
+      <p>₹{{ "{:,.0f}".format(item.product.price * item.quantity) }}</p>
+      <form method="POST" action="{{ url_for('cart.remove', item_id=item.id) }}">
+        <button type="submit" style="background:none;border:none;cursor:pointer;color:var(--gray);font-size:.85rem">Remove</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+  <div style="text-align:right;margin-top:2rem">
+    <p style="color:var(--gray);margin-bottom:.5rem">Subtotal: ₹{{ "{:,.0f}".format(subtotal) }}</p>
+    {% if shipping > 0 %}
+    <p style="color:var(--gray);margin-bottom:.5rem">Shipping: ₹{{ "{:,.0f}".format(shipping) }}</p>
+    {% else %}
+    <p style="color:green;margin-bottom:.5rem">Shipping: FREE</p>
+    {% endif %}
+    <p style="font-size:1.3rem;margin-bottom:1.5rem">Total: ₹{{ "{:,.0f}".format(total) }}</p>
+    <a href="{{ url_for('products.listing') }}" class="btn btn-outline" style="margin-right:1rem">Continue Shopping</a>
+  </div>
+  {% else %}
+  <p style="text-align:center;color:var(--gray);padding:3rem 0">
+    Your bag is empty.
+    <a href="{{ url_for('products.listing') }}" style="color:var(--bliss)">Start shopping</a>.
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

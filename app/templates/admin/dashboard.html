@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin — TinyBliss{% endblock %}
+{% block content %}
+<div class="container section">
+  <h1 style="font-family:var(--serif);font-size:2rem;margin-bottom:2rem">Admin Dashboard</h1>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:3rem">
+    <div style="background:#fdf6fb;padding:1.5rem;border-radius:8px;text-align:center;border:1px solid var(--border)">
+      <p style="font-size:2.5rem;font-weight:500;color:var(--bliss)">{{ stats.products }}</p>
+      <p style="color:var(--gray);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em">Products</p>
+    </div>
+    <div style="background:#fdf6fb;padding:1.5rem;border-radius:8px;text-align:center;border:1px solid var(--border)">
+      <p style="font-size:2.5rem;font-weight:500;color:var(--bliss)">{{ stats.orders }}</p>
+      <p style="color:var(--gray);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em">Orders</p>
+    </div>
+    <div style="background:#fdf6fb;padding:1.5rem;border-radius:8px;text-align:center;border:1px solid var(--border)">
+      <p style="font-size:2.5rem;font-weight:500;color:var(--bliss)">{{ stats.users }}</p>
+      <p style="color:var(--gray);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em">Customers</p>
+    </div>
+    <div style="background:#fdf6fb;padding:1.5rem;border-radius:8px;text-align:center;border:1px solid var(--border)">
+      <p style="font-size:2.5rem;font-weight:500;color:var(--bliss)">₹{{ "{:,.0f}".format(stats.revenue) }}</p>
+      <p style="color:var(--gray);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em">Revenue</p>
+    </div>
+  </div>
+  <a href="{{ url_for('products.listing') }}" class="btn btn-bliss">View Store</a>
+</div>
+{% endblock %}
